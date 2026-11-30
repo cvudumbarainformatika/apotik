@@ -35,7 +35,7 @@
             @update:modelValue="onRange" />
         </u-row>
         <u-row>
-          <u-btn-icon v-if="showOpnameButton && auth.user?.username === 'sa'" icon="download" tooltip="Opname"
+          <u-btn-icon v-if="showOpnameButton && canOpname" icon="download" tooltip="Opname"
             @click="onTriger" />
         </u-row>
       </u-row>
@@ -87,6 +87,13 @@ import { useAppStore } from '@/stores/app'
 
 const auth = useAuthStore()
 const printContent = ref('')
+
+const canOpname = computed(() => {
+  const username = auth.user?.username?.toLowerCase()
+  const jabatanNama = auth.user?.jabatan?.nama?.toLowerCase()
+  const kodeJabatan = auth.user?.kode_jabatan?.toLowerCase()
+  return username === 'sa' || jabatanNama === 'owner' || kodeJabatan === 'owner'
+})
 const props = defineProps({
   store: { type: Object, required: true },
   title: { type: String, default: 'Data' },
